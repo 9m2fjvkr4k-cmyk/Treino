@@ -1,7 +1,7 @@
 /* MODO SEM INTERNET: guarda os arquivos do app no celular na primeira visita.
    Com internet, busca a versão nova por trás; ela aparece na próxima vez que abrir. */
 const CAIXA = 'treino-e-comida-v1';
-const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'dados.js', 'app.js', 'fonte.woff2', 'manifest.json', 'icone-180.png', 'icone-512.png'];
+const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'dados.js', 'app.js', 'exercicios.js', 'fonte.woff2', 'texto.woff2', 'manifest.json', 'icone-180.png', 'icone-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CAIXA).then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

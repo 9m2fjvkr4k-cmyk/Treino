@@ -3,32 +3,35 @@
 <head>
 <meta charset="utf-8">
 <title>Treino e comida</title>
-<meta name="claude:search" content="Aplicativo de celular em português para registrar treinos e alimentação. A pessoa marca a presença na academia num calendário do mês, registra séries e cargas do treino do dia, soma as calorias do que comeu e consulta ideias de refeições e, se quiser, acompanha o peso num gráfico, em cinco abas. Visual em roxo e rosa pastel, com uma barra de musculação que ganha uma anilha colorida por dia de treino. Também: diário alimentar, contador de calorias, ficha de treino, gym tracker.">
+<meta name="claude:search" content="Aplicativo de celular em português para registrar treinos e alimentação. A pessoa marca a presença na academia num calendário do mês, vê o treino do dia com animações de cada exercício e anota a carga, soma as calorias do que comeu e consulta ideias de refeições e, se quiser, acompanha o peso num gráfico, em seis abas. Visual em roxo e rosa pastel, fofo e florido, com um jardim que ganha uma flor sorridente por dia de treino e amigos como recompensa. Também: diário alimentar, contador de calorias, ficha de treino, gym tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#dccbf7">
+<meta name="theme-color" content="#E3D6E9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Treino">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="estilo.css?v=42">
 </head>
 <body>
 <main id="tela"></main>
 
 <nav aria-label="Telas do app">
   <button data-a="aba" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</button>
+  <button data-a="aba" data-v="mes"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Check-ins</button>
   <button data-a="aba" data-v="treino"><svg viewBox="0 0 24 24"><path d="M7 6v12M17 6v12M7 12h10M4 9v6M20 9v6"/></svg>Treino</button>
-  <button data-a="aba" data-v="comida"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></svg>Comida</button>
+  <button data-a="aba" data-v="comida"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></svg>Alimentação</button>
   <button data-a="aba" data-v="peso"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 11a4.5 4.5 0 0 1 8 0zM12 11l1.5-2.5"/></svg>Peso</button>
   <button data-a="aba" data-v="mais"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Mais</button>
 </nav>
 
 <dialog id="janela" aria-labelledby="titulo-janela"></dialog>
+<dialog id="chegada" aria-label="Chegada"></dialog>
 <div id="aviso" role="status" hidden></div>
 
-<script src="dados.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="dados.js?v=42"></script>
+<script src="exercicios.js?v=42"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>

@@ -1,2 +1,2 @@
-{"name":"Treino e comida","short_name":"Treino","lang":"pt-BR","start_url":"./","scope":"./","display":"standalone","background_color":"#dccbf7","theme_color":"#dccbf7",
+{"name":"Treino e comida","short_name":"Treino","lang":"pt-BR","start_url":"./","scope":"./","display":"standalone","background_color":"#CCB5D5","theme_color":"#CCB5D5",
  "icons":[{"src":"icone-180.png","sizes":"180x180","type":"image/png"},{"src":"icone-512.png","sizes":"512x512","type":"image/png"}]}
