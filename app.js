@@ -256,15 +256,15 @@ const TELAS = {
     const d = lerDia(sel), f = fichaDoDia(sel);
     const lista = f && (f.ex.map(e => { const x = d.feito[e.id] ?? {}, u = ultimaCarga(e.id, sel);
       const an = ANIMA.desenho(semAcento(e.nome), matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : undefined), tempo = /\d\s*(min|s)\b/.test(e.reps);
-      return `<div class="ex"><div class="anim">${an ? an.svg : `<svg viewBox="0 40 60 90" aria-hidden="true">${BOTAO_DE_FLOR}</svg>`}</div>
+      return `<section class="ex"><div class="anim">${an ? an.svg : `<svg viewBox="0 40 60 90" aria-hidden="true">${BOTAO_DE_FLOR}</svg>`}</div>
       <div class="inf"><h3>${esc(e.nome)}</h3><p>${tempo && +e.series === 1 ? `<b>${esc(e.reps)}</b>` : `<b>${e.series} ${+e.series === 1 ? 'série' : 'séries'}</b> de <b>${esc(e.reps)}</b>${tempo ? '' : ' repetições'}`}</p>
       ${tempo ? '' : `<label class="kg">Carga<input id="kg-${esc(e.id)}" data-c="kg" data-v="${esc(e.id)}" inputmode="decimal" value="${esc(x.kg)}" placeholder="${esc(u)}" aria-label="Carga em ${esc(e.nome)}">kg</label>${u ? `<p class="fraca">Última vez: ${esc(u)} kg</p>` : ''}`}</div>
-      <p class="dica">${an ? an.dica : 'Ainda não tem animação para este exercício.'} <a href="https://www.youtube.com/results?search_query=${encodeURIComponent('como fazer ' + e.nome + ' execução correta')}" target="_blank" rel="noopener">Ver em vídeo</a></p></div>`; }).join('') || '<p style="margin-top:12px">Esta ficha ainda não tem exercícios.</p>');
+      <p class="dica">${an ? an.dica : 'Ainda não tem animação para este exercício.'} <a href="https://www.youtube.com/results?search_query=${encodeURIComponent('como fazer ' + e.nome + ' execução correta')}" target="_blank" rel="noopener">Ver em vídeo</a></p></section>`; }).join('') || '<section><p>Esta ficha ainda não tem exercícios.</p></section>');
     return `${faixa('treino', 'rosa', 'Treino', '', true)}</header>${AVISO_SALVAR()}
-    <section>${!S.fichas.length ? `<svg class="vazio" viewBox="0 0 60 128" aria-hidden="true">${BOTAO_DE_FLOR}</svg><h2>Monte seu primeiro treino</h2><p style="margin-top:8px">Dê um nome, como "Treino A", e coloque os exercícios com séries e repetições. Depois escolha os dias dele na aba Mais.</p><div class="acoes"><button class="bt" data-a="editarFicha">Criar treino</button></div>`
+    <section>${!S.fichas.length ? `<svg class="vazio" viewBox="0 0 60 128" aria-hidden="true">${BOTAO_DE_FLOR}</svg><h2>Monte seu primeiro treino</h2><p style="margin-top:8px">Dê um nome, como "Treino A", e coloque os exercícios com séries e repetições. Depois escolha os dias dele na aba Mais.</p><div class="acoes"><button class="bt" data-a="editarFicha">Criar treino</button></div></section>`
       : `<label>Treino deste dia<select id="ficha-dia" data-c="fichaDia">${opFichas(f?.id)}</select></label>
-      ${f ? lista : '<p style="margin-top:14px">Dia de descanso. Se for treinar, escolha um treino acima.</p>'}
-      <div class="acoes">${f ? `<button class="bt2" data-a="editarFicha" data-v="${esc(f.id)}">Editar este treino</button>` : ''}<button class="bt2" data-a="editarFicha">Criar outro treino</button></div>`}</section>`;
+      ${f ? '</section>' + lista : '<p style="margin-top:14px">Dia de descanso. Se for treinar, escolha um treino acima.</p></section>'}
+      <div class="acoes solta">${f ? `<button class="bt2" data-a="editarFicha" data-v="${esc(f.id)}">Editar este treino</button>` : ''}<button class="bt2" data-a="editarFicha">Criar outro treino</button></div>`}`;
   },
 
   comida() {
@@ -367,7 +367,7 @@ function desenhar() {
   document.documentElement.dataset.aba = aba;
   $('#tela').innerHTML = TELAS[aba](); desenharGrafico(); esparramar();
   /* a faixa do relógio do iPhone acompanha a cor do topo de cada aba */
-  const topo = $('.hero'); if (topo) $('meta[name="theme-color"]').content = topo.classList.contains('noite') ? '#B7C2E7' : topo.classList.contains('cena') ? '#DDCDE4' : getComputedStyle(topo).getPropertyValue('--topo').trim();
+  const topo = $('.hero'); if (topo) { const cor = topo.classList.contains('noite') ? '#B7C2E7' : topo.classList.contains('cena') ? '#DDCDE4' : getComputedStyle(topo).getPropertyValue('--topo').trim(); $('meta[name="theme-color"]').content = cor; $('#relogio').style.backgroundColor = cor; }
   document.querySelectorAll('nav button').forEach(b => b.dataset.v === aba ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
 }
 

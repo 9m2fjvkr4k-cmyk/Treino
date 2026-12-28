@@ -11,10 +11,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Treino">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icone-180.png">
-<link rel="stylesheet" href="estilo.css?v=42">
+<link rel="apple-touch-icon" href="icone-180.png?v=45">
+<link rel="stylesheet" href="estilo.css?v=45">
 </head>
 <body>
+<!-- Faixa fina no topo: é dela que o iPhone (iOS 26 em diante) tira a cor do fundo do relógio. Sem ela, ele embaça o começo da tela -->
+<div id="relogio" aria-hidden="true"></div>
 <main id="tela"></main>
 
 <nav aria-label="Telas do app">
@@ -30,8 +32,8 @@
 <dialog id="chegada" aria-label="Chegada"></dialog>
 <div id="aviso" role="status" hidden></div>
 
-<script src="dados.js?v=42"></script>
-<script src="exercicios.js?v=42"></script>
-<script src="app.js?v=42"></script>
+<script src="dados.js?v=45"></script>
+<script src="exercicios.js?v=45"></script>
+<script src="app.js?v=45"></script>
 </body>
 </html>
